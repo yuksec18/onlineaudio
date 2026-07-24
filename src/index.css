@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* shadcn tokens — 深色主题（本应用仅深色） */
+    --background: 222 53% 7%;
+    --foreground: 210 40% 96%;
+    --card: 218 44% 11%;
+    --card-foreground: 210 40% 96%;
+    --popover: 218 44% 11%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 142 69% 58%;
+    --primary-foreground: 222 53% 7%;
+    --secondary: 219 37% 16%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 219 37% 16%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 219 37% 16%;
+    --accent-foreground: 210 40% 96%;
+    --destructive: 0 91% 71%;
+    --destructive-foreground: 210 40% 96%;
+    --border: 0 0% 100% / 0.08;
+    --input: 219 37% 16%;
+    --ring: 142 69% 58%;
+    --radius: 0.625rem;
+    --sidebar-background: 218 44% 11%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 142 69% 58%;
+    --sidebar-primary-foreground: 222 53% 7%;
+    --sidebar-accent: 219 37% 16%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 0 0% 100% / 0.08;
+    --sidebar-ring: 142 69% 58%;
+
+    /* 声波中国设计令牌（design.md §2） */
+    --bg-deep: #0A0F1E;
+    --bg-panel: #101829;
+    --bg-elevated: #182338;
+    --map-land: #131E33;
+    --map-border: #2A3B5C;
+    --signal: #4ADE80;
+    --signal-dim: #4ADE8033;
+    --amber: #FBBF24;
+    --danger: #F87171;
+    --text-hi: #F1F5F9;
+    --text-mid: #94A3B8;
+    --text-low: #64748B;
+    --hairline: #FFFFFF14;
+    --grad-signal: linear-gradient(135deg, #4ADE80, #22D3EE);
+
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    background-color: var(--bg-deep);
+  }
+  body {
+    @apply text-foreground;
+    background-color: var(--bg-deep);
+    font-family: 'Noto Sans SC', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+  .font-serif-sc {
+    font-family: 'Noto Serif SC', 'Songti SC', serif;
+  }
+  .font-mono-data {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+@layer utilities {
+  /* 声波动画：4 根竖条 */
+  @keyframes eq-bar {
+    0%, 100% { transform: scaleY(0.3); }
+    50% { transform: scaleY(1); }
+  }
+  .eq-bar {
+    transform-origin: bottom;
+    animation: eq-bar 0.8s ease-in-out infinite;
+  }
+
+  /* 播放涟漪：同心圆外扩 */
+  @keyframes ripple {
+    0% { transform: scale(0.6); opacity: 0.5; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+  .ripple-ring {
+    animation: ripple 1.8s ease-out infinite;
+  }
+
+  /* 骨架屏呼吸 */
+  @keyframes skeleton-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+  .skeleton-pulse {
+    animation: skeleton-pulse 1.2s ease-in-out infinite;
+  }
+
+  /* 雷达扫描（地图骨架） */
+  @keyframes radar-spin {
+    to { transform: rotate(360deg); }
+  }
+  .radar-scan {
+    background: conic-gradient(from 0deg, transparent 0deg, #4ADE8040 60deg, transparent 80deg);
+    animation: radar-spin 1.6s linear infinite;
+  }
+
+  /* 三点循环 */
+  @keyframes dot-blink {
+    0%, 80%, 100% { opacity: 0.2; }
+    40% { opacity: 1; }
+  }
+  .dot-blink {
+    animation: dot-blink 1.4s infinite;
+  }
+
+  /* 呼吸光点 */
+  @keyframes glow-breathe {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.35); }
+  }
+  .glow-breathe {
+    animation: glow-breathe 2.4s ease-in-out infinite;
+  }
+
+  /* 隐藏滚动条（横滑区） */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar,
+  .ripple-ring,
+  .radar-scan,
+  .glow-breathe,
+  .dot-blink {
+    animation: none !important;
+  }
+}
